@@ -4,7 +4,7 @@ Welcome to the Snifferiety wiki!
 You simply type
 `SnifferSeedRegistry.register(ITEM, WEIGHT);`.
 
-### Adding new drops through the recipe file.
+### Adding new drops through the loot table.
 You will need to go to `data\snifferiety\loot_tables\gameplay` and add the custom item into the `sniffer_seeds.json` file.
 
 Each entry requires a "seed" and "weight" value, just like adding through code.
