@@ -10,6 +10,7 @@ You will need to go to `data\snifferiety\loot_tables\gameplay` and add the custo
 Each entry requires a "seed" and "weight" value, just like adding through code.
 
 An example seen below:
+
 `{
   "entries": [
     {
