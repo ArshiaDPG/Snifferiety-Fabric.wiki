@@ -29,7 +29,7 @@ An example seen below:
 
 The above example adds the torchflower with a weight of 7, as well as apples with a weight of 12.
 
-###Whitelists
+### Whitelists
 
 As of version 1.2.0 it is possible to make seeds drop only on certain blocks.
 You may use the `registerWhiteListable` method to do this, as seen below:
