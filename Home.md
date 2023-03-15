@@ -38,4 +38,4 @@ You may use the `registerWhiteListable` method to do this, as seen below:
 
 or `SnifferSeedRegistry.registerWhiteListable(60, BlockTags.SAND, Items.CACTUS, etc.);`
 
-The method is very similar to normal registries, however it has an extra parameter which takes in a block tag that consists of all blocks you'd like whitelisted.
+The method is very similar to the normal registry, however it has an extra parameter which takes in a block tag that consists of all blocks you'd like whitelisted.
