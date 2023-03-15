@@ -31,7 +31,7 @@ The above example adds the torchflower with a weight of 7, as well as apples wit
 
 ### Whitelists
 
-As of version 1.2.0 it is possible to make seeds drop only on certain blocks. (Please note that it is currently not possible to do this through the json file.)
+As of version 1.2.0 it is possible to make seeds drop only on certain blocks. (Please note that it is currently not possible to do this through the loot table.)
 You may use the `registerWhiteListable` method to do this, as seen below:
 
 `SnifferSeedRegistry.registerWhiteListable(Items.CACTUS, 60, BlockTags.SAND);`
