@@ -1,41 +1,38 @@
 Welcome to the Snifferiety wiki!
 
 ### Adding new drops through code.
-You simply type
+As of 1.3.0 the system for registering new seeds has been completely changed.
+Now, you will need a **SeedProperties** instance. This defines the weight of the drop as well as allowing for custom whitelists and blacklists to be defined.
 
-`SnifferSeedRegistry.register(ITEM, WEIGHT);`
+Some examples:
 
-or `SnifferSeedRegistry.register(40, Items.APPLE, Items.CACTUS, etc.);`
+`SnifferSeedRegistry.register(Blocks.CACTUS, new SeedProperties(70, SeedProperties.NOTHING, BlockTags.SAND));`
 
-### Adding new drops through the loot table.
-You will need to go to `data\snifferiety\loot_tables\gameplay` and add the custom item into the `sniffer_seeds.json` file (Note that this will override the original and any other mod's attempt at using this method. It is best to use this method only when making modpacks).
+The above example makes the sniffer dig up a cactus item from blocks in the sand tag, and as no whitelist is defined, then it will only check if the block is sand.
 
-Each entry requires a "seed" and "weight" value, just like adding through code.
+`SnifferSeedRegistry.register(Items.IRON_NUGGET, new SeedProperties(70, BlockTags.SAND, BlockTags.SHOVEL_MINEABLE));`
 
-An example seen below:
+The above example makes it possible for sniffers to dig up iron nuggets from any block that uses shovels as its mineable tool, but also filters through sand blocks.
+
+### Adding new drops through datapacks
+
+You can also add blacklists and whitelists with the loot table (If you want the vanilla values, simply use the values from the example. Not including the whitelist and blacklist parameters will cause it to not register):
 
 `{
-  "entries": [
-    {
-      "seed": "minecraft:torchflower_seeds",
-      "weight": 7
-    },
-	{
-      "seed": "minecraft:apple",
-      "weight": 12
-    }
-  ]
+   "entries":[
+      {
+         "seed": "minecraft:torchflower_seeds",
+         "weight": 70,
+         "whitelist": "minecraft:sniffer_diggable_block",
+         "blacklist": "snifferiety:nothing"
+      }
+   ]
 }`
 
-The above example adds the torchflower with a weight of 7, as well as apples with a weight of 12.
+The above example adds the torchflower with a weight of 70, whitelist of sniffer_diggable_block, and blacklist of nothing.
 
-### Whitelists
 
-As of version 1.2.0 it is possible to make seeds drop only on certain blocks. (Please note that it is currently not possible to do this through the loot table.)
-You may use the `registerWhiteListable` method to do this, as seen below:
-
-`SnifferSeedRegistry.registerWhiteListable(Items.CACTUS, 60, BlockTags.SAND);`
-
-or `SnifferSeedRegistry.registerWhiteListable(60, BlockTags.SAND, Items.CACTUS, etc.);`
-
-The method is very similar to the normal registry, however it has an extra parameter which takes in a block tag that consists of all blocks you'd like whitelisted.
+A few things to remember:
+* Blacklists and whitelists use tags, you can use any tag you want, even your own custom ones.
+* If only a blacklist is defined, then the seeds will drop from the default sniffer digging tag by default.
+* Making both the whitelist and blacklist tag will cause the seed to not register at all (This can be used to remove already existing drops through datapacks).
