@@ -18,15 +18,15 @@ The above example makes it possible for sniffers to dig up iron nuggets from any
 Should be pretty self explanatory, whitelists and blacklists can allow you to control which biomes your seed item can be dug up in.
 Examples for adding a whitelist and blacklist can be seen below:
 
-'SnifferSeedRegistry.registerBiomeWhitelist(Items.APPLE, BiomeTags.IS_JUNGLE);'
+`SnifferSeedRegistry.registerBiomeWhitelist(Items.APPLE, BiomeTags.IS_JUNGLE);`
         
-'SnifferSeedRegistry.registerBiomeBlacklist(Items.APPLE, BiomeTags.ALLOWS_SURFACE_SLIME_SPAWNS);'
+`SnifferSeedRegistry.registerBiomeBlacklist(Items.APPLE, BiomeTags.ALLOWS_SURFACE_SLIME_SPAWNS);`
 
 ### Adding new drops through datapacks
 
 You can also add blacklists and whitelists with the loot table ("seed" is the only required field, not including a value will cause it to register as the default value, or in the case of blacklists/whitelists will cause it to not have the filter.):
 
-'{
+`{
    "entries":[
       {
          "seed":"minecraft:cherry_sapling",
@@ -37,7 +37,7 @@ You can also add blacklists and whitelists with the loot table ("seed" is the on
          "biome_blacklist":"c:climate_dry"
       }
    ]
-}'
+}`
 
 The above example adds the cherry sapling with a weight of 60, whitelist of sniffer_diggable_block, and blacklist of sand.
 It will also only be found in biomes that are in the fabric common tag c:forest, and not in the tag c:climate_dry.
